@@ -1,8 +1,98 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROJECT GHOST — Kleber Digital Future Systems Lab</title><style>:root{--c:#7c3aed}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:#070812;color:#f4f4ff}header{padding:48px 6vw;background:radial-gradient(circle at 20% 0,var(--c),transparent 45%)}h1{font-size:clamp(36px,7vw,76px);margin:8px 0;letter-spacing:-2px}.tag{color:var(--c);font-weight:800;letter-spacing:3px}main{padding:24px 6vw 60px;display:grid;gap:18px}.card{background:#12122b;border:1px solid #2a2a55;border-radius:20px;padding:22px}button{background:var(--c);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer;font-size:16px}.out{white-space:pre-wrap;background:#05050f;border-radius:14px;padding:16px;min-height:120px;line-height:1.6}.bar{height:12px;background:#222244;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--c);transition:width .5s}input,select{padding:12px;border-radius:12px;border:1px solid #333366;background:#0b0b20;color:#fff;width:100%;margin:8px 0}</style></head>
-<body><header><div class="tag">KLEBER DIGITAL • FUTURE SYSTEMS LAB • 2027</div><h1>👻 PROJECT GHOST</h1><h2>O software que aprende a trabalhar sozinho</h2><p>Observa um procedimento, aprende os passos e executa sozinho quando uma nova solicitação chega.</p></header>
-<main><section class="card"><h3>▶ Demonstração ao vivo (dados fictícios)</h3><div class="bar"><i id="bar"></i></div><p><button onclick="run()">Executar demonstração</button></p><div class="out" id="out">Clique para ver PROJECT GHOST trabalhando.</div></section>
-<section class="card"><h3>Quem pagaria por isso?</h3><p>Operações repetitivas, escritórios, bancos e seguradoras.</p><h3>Por que é tecnologia de 2027?</h3><p>Agentes de IA, automação inteligente, dados em tempo real e experiência que se adapta — não um site comum, um sistema vivo.</p></section></main>
-<script>
-const steps=["Inicializando núcleo de IA…","Lendo contexto e sinais em tempo real…","Agentes especializados colaborando…","Executando ação com segurança e registro…","✅ Concluído: resultado gerado, auditável e pronto para decisão humana."];
-function run(){let i=0;const o=document.getElementById('out'),b=document.getElementById('bar');o.textContent='';const t=setInterval(()=>{o.textContent+=steps[i]+'\n';b.style.width=((i+1)/steps.length*100)+'%';i++;if(i>=steps.length)clearInterval(t)},550)}
-</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FRESTA — Motor de Descoberta de Falhas em Sistemas de Regras</title>
+  <meta name="description" content="Encontre contradições, lacunas, prioridades conflitantes e regras inalcançáveis com contraexemplos mínimos auditáveis.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Kleber Digital · Future Systems Lab</p>
+      <h1>FRESTA</h1>
+      <p class="subtitle">Motor de Descoberta de Falhas em Sistemas de Regras</p>
+      <p class="lead">Em vez de testar regra por regra na mão, o FRESTA procura o menor cenário capaz de quebrar o conjunto: contradição, lacuna, prioridade escondida e caminho morto.</p>
+      <div class="hero-badges" aria-label="Características">
+        <span>DSL própria</span><span>Parser + AST</span><span>DPLL + domínios</span><span>Contraexemplo mínimo</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel editor-panel" aria-labelledby="editor-title">
+      <div class="panel-head">
+        <div>
+          <p class="step">1 · Descreva</p>
+          <h2 id="editor-title">Regras estruturadas</h2>
+        </div>
+        <button id="analyze" class="primary" type="button">Analisar falhas</button>
+      </div>
+
+      <div class="examples" role="group" aria-label="Exemplos prontos">
+        <button type="button" data-example="loja">Loja / delivery</button>
+        <button type="button" data-example="acesso">Acesso / assinatura</button>
+        <button type="button" data-example="limpo">Exemplo limpo</button>
+      </div>
+
+      <label class="sr-only" for="source">Código das regras na linguagem FRESTA</label>
+      <textarea id="source" spellcheck="false" rows="18"></textarea>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <details class="help">
+        <summary>Como escrever na linguagem FRESTA</summary>
+        <pre>campo quantidade inteiro entre 0 e 100
+campo cidade texto opcoes "Guarulhos", "São Paulo"
+campo vip booleano
+exige desconto
+regra volume prioridade 10 quando quantidade &gt;= 10 e cidade == "Guarulhos" entao desconto = 10</pre>
+        <ul>
+          <li><strong>campo</strong> declara entrada e domínio permitido.</li>
+          <li><strong>exige</strong> declara uma saída que nunca pode ficar sem resposta.</li>
+          <li><strong>regra</strong> tem prioridade: número maior vence.</li>
+          <li>Condições aceitam <code>e</code>, <code>ou</code>, <code>nao</code>, parênteses, comparações e <code>em [lista]</code>.</li>
+          <li>É linguagem estruturada, não interpretação de texto livre.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="panel results-panel" aria-labelledby="results-title">
+      <div class="panel-head">
+        <div>
+          <p class="step">2 · Prove</p>
+          <h2 id="results-title">Falhas encontradas</h2>
+        </div>
+        <p id="status" class="status">Pronto para analisar.</p>
+      </div>
+      <div id="summary" class="summary" aria-live="polite"></div>
+      <div id="findings" class="findings" aria-live="polite"></div>
+      <details id="audit" class="audit" hidden>
+        <summary>Trilha de auditoria da busca</summary>
+        <div id="checks"></div>
+      </details>
+    </section>
+
+    <section class="panel mechanism" aria-labelledby="mechanism-title">
+      <p class="step">3 · Entenda</p>
+      <h2 id="mechanism-title">Como o motor decide</h2>
+      <ol>
+        <li><strong>Parser</strong> transforma a DSL em AST e rejeita campo não declarado ou tipo incompatível.</li>
+        <li><strong>Tseitin</strong> converte cada pergunta — “existe cenário que quebra?” — em CNF.</li>
+        <li><strong>DPLL</strong> busca atribuições com propagação unitária; a teoria de domínios poda intervalos e opções impossíveis.</li>
+        <li><strong>Testemunha</strong> vira cenário concreto e é minimizada campo a campo sem deixar de reproduzir a falha.</li>
+      </ol>
+      <p class="honest"><strong>Limite honesto:</strong> o FRESTA prova falhas dentro dos domínios e da linguagem declarados. Ele não entende linguagem natural, não executa o sistema real e não garante que uma regra de negócio esteja comercialmente certa.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>FRESTA · projeto local em construção · nenhum dado sai do navegador</p>
+  </footer>
+
+  <script src="src/parser.js"></script>
+  <script src="src/solver.js"></script>
+  <script src="src/analyzer.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
